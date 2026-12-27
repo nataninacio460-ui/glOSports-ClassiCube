@@ -1,0 +1,7 @@
+[ENTRY]
+CATEGORY=Ports
+NAME=ClassiCube
+DESCRIPTION=Block building sandbox
+ICON=/home/player/.local/share/icons/classicube.png
+COMMAND=sh /home/player/ports/classicube/run.sh
+COLOR=green

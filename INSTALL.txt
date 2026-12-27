@@ -1,0 +1,8 @@
+ClassiCube for goodluckOS (GA36-MB) - v0.9.0 (pre-release)
+
+1. Copy the "ports" and ".local" folders to the root of the console HOME partition.
+   ".local" is a hidden folder: enable "show hidden files".
+2. Copy your own "texpacks" and "audio" folders into ports/classicube/.
+3. Restart the console and open "ClassiCube Singleplayer" in Ports.
+
+Upgrading: skip ports/classicube/options.txt to keep your own settings.
