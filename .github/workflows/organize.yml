@@ -1,1 +1,23 @@
-
+name: Organize repository
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract the repository ZIP
+        run: |
+          set -euo pipefail
+          Z=glOSports-ClassiCube-repo.zip
+          test -f "$Z" || { echo "ERROR: upload $Z to the repository root"; exit 1; }
+          rm -f run.sh options.txt classicube.puppy classicube-singleplayer.puppy icon.png classicube-source.zip
+          unzip -o "$Z" -x '.github/*'
+          rm "$Z"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Organize files into the goodluckOS layout"
+          git push
